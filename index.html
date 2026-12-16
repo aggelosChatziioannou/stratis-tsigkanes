@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ευστράτιος Τσιγκανές, Ανθυπολοχαγός Πεζικού</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:wght@300;500&family=Fira+Sans+Condensed:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css?v=3">
+<style>
+/* ΕΚΔΟΧΗ Ζ · Σελίδες (Vue). Η φωτογραφία σε όλη την οθόνη, σε δύο τόνους του μπλε. Οι ενότητες διαβάζονται σαν σελίδες:
+   σύρσιμο με το δάχτυλο, μπάρα προόδου, «Συνέχεια» στο τέλος κάθε σελίδας. Χρονολόγιο σε ταινία, φωτογραφίες σε στήλες. */
+:root { --navy: #0B2141; --blue: #2B63A8; --pale: #DCE8F5; --sky: #EDF3FA; --ink: #15233A; --muted: #56677E; --line: #D6E0EC; --focus: #2B63A8; --slot-bg: #fff; }
+[v-cloak] { display: none; }
+body { font: 400 18px/1.6 "Fira Sans Condensed", system-ui, sans-serif; color: var(--ink); background: #fff; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+/* Κεφαλή σε δύο τόνους */
+.hero { position: relative; min-height: min(84svh, 760px); display: grid; align-items: end; overflow: hidden; color: #fff; background: var(--navy); isolation: isolate; }
+.hero .ph { position: absolute; inset: 0; z-index: -2; background: var(--pale); isolation: isolate; animation: settle 1.8s ease-out both; }
+.hero .ph img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; filter: grayscale(1) contrast(1.12); mix-blend-mode: multiply; }
+.hero .ph::after { content: ""; position: absolute; inset: 0; background: var(--navy); mix-blend-mode: lighten; }
+@keyframes settle { from { transform: scale(1.06); opacity: 0; } }
+.hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(11, 33, 65, .96) 0%, rgba(11, 33, 65, .62) 36%, rgba(11, 33, 65, 0) 64%); }
+.hero .temp-tag { left: auto; right: 12px; bottom: auto; top: 12px; }
+.hero .txt { width: 100%; max-width: 1040px; margin: 0 auto; padding: 0 22px 30px; animation: up .9s .5s ease-out both; }
+@keyframes up { from { opacity: 0; transform: translateY(14px); } }
+.hero .rank { display: inline-block; padding: 5px 13px; border: 1px solid rgba(255, 255, 255, .55); border-radius: 999px; font-size: 15px; }
+.hero h1 { font: 300 clamp(46px, 13vw, 100px)/.95 "Noto Serif Display", Georgia, serif; margin: 14px 0 14px; }
+.hero h1 span { display: block; }
+.hero .line { max-width: 27em; color: #D2E0F1; }
+.down { margin-top: 20px; padding: 0 0 3px; color: #fff; font-weight: 500; border-bottom: 1px solid rgba(255, 255, 255, .55); }
+@media (min-width: 900px) {
+  .hero .ph { left: 48%; }
+  .hero::after { background: linear-gradient(to right, var(--navy) 0%, var(--navy) 46%, rgba(11, 33, 65, .55) 58%, rgba(11, 33, 65, 0) 78%); }
+  .hero { align-items: center; }
+  .hero .txt { padding-bottom: 0; }
+  .hero .txt > * { max-width: 46%; }
+}
+
+/* Σελιδοδείκτης */
+.pager { position: sticky; top: 0; z-index: 5; background: #fff; border-bottom: 1px solid var(--line); }
+.pills { display: flex; gap: 6px; overflow-x: auto; max-width: 1040px; margin: 0 auto; padding: 10px 16px; scrollbar-width: none; }
+.pill { flex: none; padding: 8px 15px; border-radius: 999px; border: 1px solid var(--line); font-size: 16px; color: var(--muted); }
+.pill[aria-selected="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+.prog { height: 3px; background: var(--sky); } .prog i { display: block; height: 100%; background: var(--blue); transition: width .35s ease; }
+
+main { padding: 34px 0 60px; overflow-x: hidden; min-height: 70vh; }
+.sl-enter-active, .sl-leave-active, .sr-enter-active, .sr-leave-active { transition: transform .28s ease, opacity .28s ease; }
+.sl-enter-from { transform: translateX(44px); opacity: 0; } .sl-leave-to { transform: translateX(-44px); opacity: 0; }
+.sr-enter-from { transform: translateX(-44px); opacity: 0; } .sr-leave-to { transform: translateX(44px); opacity: 0; }
+.hint { font-size: 14px; color: var(--muted); margin-bottom: 6px; }
+h2 { font: 500 34px/1.1 "Noto Serif Display", serif; color: var(--navy); margin-bottom: 20px; }
+
+.lead { font: 300 clamp(24px, 6vw, 32px)/1.35 "Noto Serif Display", serif; color: var(--navy); max-width: 26em; margin-bottom: 22px; }
+.prose p { max-width: 36em; margin-bottom: 15px; }
+.prose .together { color: var(--blue); font-weight: 600; }
+.facts { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; margin-top: 26px; }
+.facts div { padding: 12px 0; border-top: 1px solid var(--line); }
+.facts dt { font-size: 14px; color: var(--muted); } .facts dd { font-weight: 600; line-height: 1.35; }
+@media (min-width: 760px) { .facts { grid-template-columns: repeat(3, 1fr); } }
+
+/* Ταινία χρονολογίου */
+.years-head { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin-top: 40px; }
+.years-head h3 { margin: 0; font: 500 24px "Noto Serif Display", serif; color: var(--navy); }
+.arrows { display: flex; gap: 8px; }
+.arrows button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); font-size: 22px; color: var(--navy); }
+.arrows button:disabled { opacity: .35; }
+.years { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 14px -20px 0; padding: 0 20px 6px; scroll-padding-left: 20px; }
+.yc { flex: 0 0 min(76%, 290px); min-width: 0; scroll-snap-align: start; padding: 16px 16px 18px; background: var(--sky); border-top: 4px solid var(--blue); }
+.yc.after { border-top-color: #9DB3CE; background: #F5F8FC; }
+.yc b { display: block; font: 300 46px/1 "Noto Serif Display", serif; color: var(--navy); }
+.yc .when { font-size: 14px; color: var(--blue); font-weight: 500; margin-top: 6px; }
+.yc h4 { margin: 8px 0 4px; font-size: 18px; font-weight: 600; }
+.yc p { font-size: 16px; line-height: 1.45; }
+
+/* Φωτογραφίες σε στήλες */
+.mas { columns: 2; column-gap: 12px; } @media (min-width: 760px) { .mas { columns: 3; column-gap: 16px; } }
+.mas figure { break-inside: avoid; margin-bottom: 18px; }
+.mas .ph { display: block; width: 100%; } .mas img { width: 100%; height: auto; }
+.mas .slot-box { aspect-ratio: 4 / 5; } .mas figure:nth-child(3n) .slot-box { aspect-ratio: 1; }
+figcaption { color: var(--muted); font-size: 15px; }
+
+.diploma { max-width: 640px; margin: 0 auto; }
+.diploma-sheet, .diploma .ph img { box-shadow: 0 22px 34px -24px rgba(11, 33, 65, .55); }
+.diploma-sheet { font-family: "Noto Serif Display", serif; color: var(--navy); }
+.diploma .ph { display: block; width: 100%; } .diploma .ph img { width: 100%; }
+.diploma figcaption { text-align: center; }
+
+.credits { margin: 26px 0; }
+.credits div { display: flex; justify-content: space-between; gap: 14px; padding: 12px 0; border-top: 1px solid var(--line); }
+.credits dt { color: var(--muted); } .credits dd { font: 500 20px/1.25 "Noto Serif Display", serif; color: var(--navy); text-align: right; }
+
+.next { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--line); display: flex; justify-content: flex-end; }
+.next button { padding: 12px 20px; border-radius: 999px; background: var(--navy); color: #fff; font-weight: 500; font-size: 17px; }
+.dots { display: flex; justify-content: center; gap: 8px; margin-top: 22px; }
+.dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
+.dots i.on { background: var(--blue); }
+
+footer { padding: 24px 0 32px; font-size: 15px; color: #B9CBE4; background: var(--navy); }
+</style>
+</head>
+<body>
+<div id="app" v-cloak>
+  <main v-if="closed" class="closed"><h1>{{ S.name }}</h1><p>{{ S.settings.closedMessage || 'Η σελίδα είναι προσωρινά εκτός λειτουργίας.' }}</p></main>
+  <template v-else>
+    <div class="draft-bar"><span>{{ S.draftNote }}</span><a v-if="!framed" href="index.html">Όλες οι εκδοχές</a></div>
+
+    <header class="hero">
+      <div class="ph"><img :src="S.portrait.src" :alt="S.portrait.alt"></div>
+      <span v-if="S.portrait.placeholder" class="temp-tag">Προσωρινή εικόνα, όχι ο ίδιος</span>
+      <div class="txt">
+        <p><span class="rank">{{ S.rank }}</span></p>
+        <h1><span>{{ S.firstName }}</span><span>{{ S.lastName }}</span></h1>
+        <p class="line">{{ S.line }}</p>
+        <button type="button" class="down" @click="toPages">Διαβάστε την ιστορία του</button>
+      </div>
+    </header>
+
+    <nav class="pager" ref="pager" aria-label="Ενότητες">
+      <div class="pills" role="tablist" @keydown="keyTabs">
+        <button v-for="(t, i) in tabs" :key="t.id" :ref="el => { tabEls[i] = el }" type="button" role="tab" class="pill"
+                :aria-selected="i === cur ? 'true' : 'false'" :tabindex="i === cur ? 0 : -1" @click="go(i)">{{ t.label }}</button>
+      </div>
+      <div class="prog" aria-hidden="true"><i :style="{ width: ((cur + 1) / tabs.length * 100) + '%' }"></i></div>
+    </nav>
+
+    <main @touchstart.passive="ts" @touchend.passive="te">
+      <div class="wrap">
+        <p class="hint">Σύρετε πλάγια για την επόμενη ενότητα</p>
+        <transition :name="dir" mode="out-in">
+          <section :key="tabs[cur].id" role="tabpanel" :aria-label="tabs[cur].label">
+            <div v-if="tabs[cur].id === 'istoria'">
+              <h2>{{ tabs[cur].label }}</h2>
+              <p class="lead">{{ S.story[0] }}</p>
+              <div class="prose"><p v-for="(p, i) in S.story.slice(1)" :key="i">{{ p }}</p><p class="together">{{ S.together }}</p></div>
+              <dl class="facts"><div v-for="(f, i) in S.facts" :key="i"><dt>{{ f[0] }}</dt><dd>{{ f[1] }}</dd></div></dl>
+
+              <div class="years-head">
+                <h3>Χρονολόγιο</h3>
+                <div class="arrows">
+                  <button type="button" aria-label="Προηγούμενο" :disabled="yi === 0" @click.stop="ystep(-1)">‹</button>
+                  <button type="button" aria-label="Επόμενο" :disabled="yi >= S.timeline.length - 1" @click.stop="ystep(1)">›</button>
+                </div>
+              </div>
+              <ol class="years" ref="years" tabindex="0" aria-label="Χρονολόγιο, κύλιση πλάγια" @scroll.passive="onYears"
+                  @touchstart.stop.passive @touchend.stop.passive @keydown.right.prevent.stop="ystep(1)" @keydown.left.prevent.stop="ystep(-1)">
+                <li v-for="(t, i) in S.timeline" :key="i" class="yc" :class="{ after: isAfter(t) }">
+                  <b>{{ t.year }}</b><p class="when">{{ t.date }}</p><h4>{{ t.title }}</h4><p>{{ t.text }}</p>
+                </li>
+              </ol>
+            </div>
+
+            <div v-else-if="tabs[cur].id === 'ptychio'">
+              <h2>{{ tabs[cur].label }}</h2>
+              <figure class="diploma">
+                <button v-if="S.diploma.image" type="button" class="ph" @click="open({ src: S.diploma.image, caption: S.diploma.title })">
+                  <img :src="S.diploma.image" :alt="S.diploma.title + ', ' + S.name">
+                </button>
+                <template v-else>
+                  <div class="diploma-sheet"><p class="d-school">{{ S.diploma.school }}</p><p class="d-title">{{ S.diploma.title }}</p><p class="d-name">{{ S.name }}</p><p class="d-class">{{ S.diploma.klass }}</p><span class="d-mark">Δείγμα</span></div>
+                  <figcaption>{{ S.diploma.note }}</figcaption>
+                </template>
+              </figure>
+              <div class="prose" style="margin: 26px auto 0; max-width: 640px"><p>{{ S.diploma.text }}</p></div>
+            </div>
+
+            <div v-else-if="tabs[cur].id === 'fotografies'">
+              <h2>{{ tabs[cur].label }}</h2>
+              <div class="mas">
+                <figure v-for="(p, i) in S.photos" :key="i">
+                  <button v-if="p.src" type="button" class="ph" @click="open(p)"><img loading="lazy" :src="p.src" :alt="p.caption"></button>
+                  <div v-else class="slot-box"><span>Θέση φωτογραφίας</span></div>
+                  <figcaption>{{ p.caption }}<small v-if="p.credit">Φωτ.: {{ p.credit }}</small></figcaption>
+                </figure>
+              </div>
+            </div>
+
+            <div v-else-if="tabs[cur].id === 'mnimeio'">
+              <h2>{{ tabs[cur].label }}</h2>
+              <p class="lead">{{ S.monument.text[0] }}</p>
+              <div class="prose"><p v-for="(p, i) in S.monument.text.slice(1)" :key="i">{{ p }}</p></div>
+              <dl class="credits"><div v-for="(c, i) in S.monument.credits" :key="i"><dt>{{ c[0] }}</dt><dd>{{ c[1] }}</dd></div></dl>
+              <div class="mas">
+                <figure v-for="(p, i) in S.monument.photos" :key="i">
+                  <button v-if="p.src" type="button" class="ph" @click="open(p)"><img loading="lazy" :src="p.src" :alt="p.caption"></button>
+                  <div v-else class="slot-box"><span>Θέση φωτογραφίας</span></div>
+                  <figcaption>{{ p.caption }}<small v-if="p.credit">Φωτ.: {{ p.credit }}</small></figcaption>
+                </figure>
+              </div>
+            </div>
+
+            <div class="next" v-if="cur < tabs.length - 1">
+              <button type="button" @click="go(cur + 1, true)">Συνέχεια: {{ tabs[cur + 1].label }}</button>
+            </div>
+          </section>
+        </transition>
+        <div class="dots" aria-hidden="true"><i v-for="(t, i) in tabs" :key="t.id" :class="{ on: i === cur }"></i></div>
+      </div>
+    </main>
+
+    <footer><div class="wrap">Σελίδα μνήμης του ανθυπολοχαγού Ευστράτιου Τσιγκανέ. Σπάρτη.</div></footer>
+
+    <dialog ref="dlg" class="lightbox" @click="e => { if (e.target === dlg) dlg.close() }">
+      <form method="dialog"><button class="lb-close" aria-label="Κλείσιμο">Κλείσιμο</button></form>
+      <img :src="lb.src" :alt="lb.caption"><p>{{ lb.caption }}</p>
+    </dialog>
+  </template>
+</div>
+
+<script src="content.js"></script>
+<script src="store.js"></script>
+<script src="vendor/vue.global.prod.js"></script>
+<script>
+(function () {
+  var V = Vue;
+
+  function boot(S) {
+    V.createApp({
+      setup: function () {
+        var framed = window.self !== window.top;
+        var closed = !!(S.settings && S.settings.closed);
+        var tabs = S.tabs.filter(function (t) { return t.visible !== false; });
+        if (!tabs.length) tabs = [{ id: "istoria", label: "Ιστορία" }];
+        var start = tabs.findIndex(function (t) { return t.id === location.hash.slice(1); });
+        var cur = V.ref(start < 0 ? 0 : start), dir = V.ref("sl");
+        var pager = V.ref(null), tabEls = [];
+
+        function toPages() { var p = pager.value; if (p) window.scrollTo({ top: p.getBoundingClientRect().top + window.scrollY, behavior: "smooth" }); }
+        function go(i, scroll) {
+          if (i < 0 || i >= tabs.length || i === cur.value) return;
+          dir.value = i > cur.value ? "sl" : "sr";
+          cur.value = i; history.replaceState(null, "", "#" + tabs[i].id);
+          var t = tabEls[i]; if (t && t.scrollIntoView) t.scrollIntoView({ block: "nearest", inline: "nearest" });
+          var p = pager.value; if (p && (scroll || p.getBoundingClientRect().top < 0)) window.scrollTo({ top: p.getBoundingClientRect().top + window.scrollY });
+        }
+        function keyTabs(e) {
+          if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+          var n = (cur.value + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length;
+          go(n); V.nextTick(function () { tabEls[n] && tabEls[n].focus(); });
+        }
+
+        /* Σύρσιμο με το δάχτυλο: αρκετή οριζόντια κίνηση, λίγη κάθετη */
+        var sx = 0, sy = 0;
+        function ts(e) { sx = e.changedTouches[0].clientX; sy = e.changedTouches[0].clientY; }
+        function te(e) {
+          var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+          if (Math.abs(dx) > 70 && Math.abs(dy) < 50) go(cur.value + (dx < 0 ? 1 : -1), true);
+        }
+
+        var fell = parseInt(((S.fell || "").match(/\d{4}/) || [])[0], 10) || 9999;
+        function isAfter(t) { return parseInt(t.year, 10) > fell; }
+
+        var years = V.ref(null), yi = V.ref(0);
+        function yw() { var li = years.value && years.value.querySelector("li"); return li ? li.offsetWidth + 12 : 1; }
+        function onYears() { yi.value = Math.min(S.timeline.length - 1, Math.round(years.value.scrollLeft / yw())); }
+        function ystep(d) { if (years.value) years.value.scrollBy({ left: d * yw(), behavior: "smooth" }); }
+
+        var dlg = V.ref(null), lb = V.ref({ src: "", caption: "" });
+        function open(p) { lb.value = { src: p.src, caption: p.caption }; dlg.value.showModal(); }
+
+        return { S: S, framed: framed, closed: closed, tabs: tabs, cur: cur, dir: dir, pager: pager, tabEls: tabEls,
+          toPages: toPages, go: go, keyTabs: keyTabs, ts: ts, te: te, isAfter: isAfter,
+          years: years, yi: yi, onYears: onYears, ystep: ystep, dlg: dlg, lb: lb, open: open };
+      }
+    }).mount("#app");
+  }
+
+  window.Store.load().then(boot, function () { boot(window.SITE); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+# Φτιάχνεται από το build.py
+public/
+.firebase/
+__pycache__/
+
+# Σημειώσεις έρευνας (εσωτερικές)
+ΥΛΙΚΟ.md
+
+# Προσχέδια της σύγκρισης σχεδίων (Α έως Ε), μόνο στον υπολογιστή του αρχικού προγραμματιστή
+sygkrisi.html
+index-online.html
+switcher.js
+store-demo.js
+ekdoxi-1.html
+ekdoxi-2.html
+ekdoxi-3.html
+ekdoxi-4.html
+ekdoxi-5.html
+vendor/react.production.min.js
+vendor/react-dom.production.min.js
+vendor/htm.umd.js
+images/*.svg
+app.js

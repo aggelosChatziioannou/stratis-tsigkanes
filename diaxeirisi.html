@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Διαχείριση σελίδας</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+:root { --navy: #12305A; --blue: #1F5FA8; --ink: #17233A; --muted: #5A6A82; --line: #CFD9E5; --tint: #F2F5F9; --danger: #A12B2B; --ok: #1E6B45; }
+body { margin: 0; font: 17px/1.5 "Segoe UI", system-ui, -apple-system, sans-serif; color: var(--ink); background: var(--tint); }
+h1, h2, p { margin: 0; }
+button, input, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.wrap { max-width: 720px; margin: 0 auto; padding: 0 16px; }
+
+/* Κουμπιά: μεγάλα, για δάχτυλο */
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 8px 16px; border: 1px solid var(--line);
+  border-radius: 6px; background: #fff; font-weight: 600; cursor: pointer; text-decoration: none; color: var(--navy); }
+.btn.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+.btn.primary:disabled { background: #9FB4CF; border-color: #9FB4CF; cursor: default; }
+.btn.small { min-height: 40px; padding: 6px 12px; font-size: 15px; font-weight: 500; }
+.btn.danger { color: var(--danger); }
+
+/* Είσοδος */
+.login { min-height: 100vh; display: grid; place-items: center; padding: 20px; }
+.login form { width: 100%; max-width: 400px; background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--blue); padding: 26px 22px; display: grid; gap: 14px; }
+.login h1 { font-size: 23px; color: var(--navy); }
+.login p { color: var(--muted); font-size: 15.5px; }
+
+/* Κεφαλή */
+.top { background: var(--navy); color: #fff; padding: 14px 0; }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.top h1 { font-size: 20px; }
+.top .who { font-size: 13.5px; color: #B9CBE4; word-break: break-all; }
+.top .btn { background: transparent; color: #fff; border-color: #47648F; }
+.demo { background: #FFF6D6; color: #5B4A0B; border-bottom: 1px solid #EBDDA3; font-size: 14.5px; padding: 9px 0; }
+
+main { padding: 16px 0 120px; display: grid; gap: 12px; }
+.intro { color: var(--muted); font-size: 15.5px; }
+
+/* Ενότητες που ανοίγουν και κλείνουν */
+details { background: #fff; border: 1px solid var(--line); border-radius: 6px; }
+summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 15px 16px; cursor: pointer; font-weight: 700; font-size: 18px; color: var(--navy); }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "Άνοιγμα"; font-weight: 500; font-size: 14px; color: var(--blue); }
+details[open] > summary::after { content: "Κλείσιμο"; }
+summary .state { font-weight: 500; font-size: 13.5px; color: var(--muted); margin-left: auto; }
+summary .state.off { color: var(--danger); }
+.body { padding: 4px 16px 18px; display: grid; gap: 16px; border-top: 1px solid var(--line); padding-top: 16px; }
+
+/* Πεδία */
+.f { display: grid; gap: 5px; }
+.f > span { font-size: 14.5px; font-weight: 600; color: var(--muted); }
+.f small { font-size: 13.5px; color: var(--muted); }
+input[type="text"], input[type="email"], textarea { width: 100%; padding: 11px 12px; border: 1px solid #9FB0C6; border-radius: 6px; background: #fff; font-size: 17px; }
+textarea { resize: vertical; line-height: 1.5; }
+
+/* Διακόπτης */
+.switch { display: flex; align-items: center; gap: 12px; padding: 12px 14px; background: var(--tint); border-radius: 6px; cursor: pointer; }
+.switch input { appearance: none; -webkit-appearance: none; flex: none; width: 52px; height: 30px; border-radius: 15px; background: #A9B8CB; position: relative; cursor: pointer; margin: 0; }
+.switch input::after { content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; transition: transform .15s; }
+.switch input:checked { background: var(--ok); }
+.switch input:checked::after { transform: translateX(22px); }
+.switch b { font-weight: 600; }
+.switch.warn input:checked { background: var(--danger); }
+
+/* Λίστες (στοιχεία, χρονολόγιο, φωτογραφίες) */
+.group > h2 { font-size: 16px; color: var(--navy); margin-bottom: 8px; }
+.items { display: grid; gap: 10px; }
+.item { border: 1px solid var(--line); border-radius: 6px; padding: 12px; display: grid; gap: 10px; background: #FBFCFD; }
+.item .row2 { display: grid; gap: 10px; }
+@media (min-width: 560px) { .item .row2 { grid-template-columns: 1fr 2fr; } }
+.tools { display: flex; flex-wrap: wrap; gap: 8px; }
+.add { margin-top: 10px; }
+
+/* Εικόνα */
+.pic { display: grid; grid-template-columns: 108px 1fr; gap: 12px; align-items: center; }
+.pic .thumb { width: 108px; height: 108px; border-radius: 4px; background: var(--tint); border: 1px dashed #A9B8CB; display: grid; place-items: center; font-size: 12.5px; color: var(--muted); text-align: center; overflow: hidden; }
+.pic .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pic .tools { align-content: center; }
+.file input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.file:focus-within { outline: 3px solid var(--blue); outline-offset: 2px; }
+
+/* Μπάρα αποθήκευσης */
+.savebar { position: fixed; left: 0; right: 0; bottom: 0; background: #fff; border-top: 1px solid var(--line); padding: 10px 0 calc(10px + env(safe-area-inset-bottom)); box-shadow: 0 -4px 14px rgba(18, 48, 90, .08); }
+.savebar .wrap { display: grid; grid-template-columns: 1fr auto auto; gap: 10px; align-items: center; }
+.savebar .status { font-size: 14px; color: var(--muted); }
+.savebar .status.err { color: var(--danger); font-weight: 600; }
+.savebar .status.ok { color: var(--ok); font-weight: 600; }
+.hist li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 15.5px; }
+.hist { list-style: none; margin: 0; padding: 0; }
+</style>
+</head>
+<body>
+
+<!-- ΕΙΣΟΔΟΣ -->
+<section class="login" id="login">
+  <form id="login-form">
+    <h1>Διαχείριση σελίδας</h1>
+    <p id="login-text">Γράψτε το email σας. Θα σας στείλουμε έναν σύνδεσμο· πατώντας τον μπαίνετε στη διαχείριση.</p>
+    <label class="f"><span>Email</span><input type="email" id="login-email" autocomplete="email" inputmode="email" required></label>
+    <button class="btn primary" type="submit">Αποστολή συνδέσμου</button>
+    <p id="login-msg" role="status"></p>
+    <p id="err" role="alert" style="color:#9B1C1C;font-size:14px" hidden></p>
+  </form>
+</section>
+
+<!-- ΔΙΑΧΕΙΡΙΣΗ -->
+<div id="admin" hidden>
+  <header class="top"><div class="wrap">
+    <div><h1>Διαχείριση σελίδας</h1><div class="who" id="who"></div></div>
+    <button class="btn small" id="logout" type="button">Έξοδος</button>
+  </div></header>
+  <div class="demo" id="demo" hidden><div class="wrap">Δοκιμαστική λειτουργία: οι αλλαγές αποθηκεύονται μόνο σε αυτή τη συσκευή και δεν στέλνεται email εισόδου.</div></div>
+
+  <main><div class="wrap" style="display:grid;gap:12px">
+    <p class="intro">Ανοίξτε μια ενότητα, αλλάξτε ό,τι θέλετε και πατήστε «Αποθήκευση» κάτω. Τίποτα δεν αλλάζει στη σελίδα πριν την αποθήκευση.</p>
+    <div id="sections" style="display:grid;gap:12px"></div>
+  </div></main>
+
+  <div class="savebar"><div class="wrap">
+    <span class="status" id="status" role="status">Δεν υπάρχουν αλλαγές</span>
+    <a class="btn small" id="view" href="/" target="_blank" rel="noopener">Προβολή</a>
+    <button class="btn primary" id="save" type="button" disabled>Αποθήκευση</button>
+  </div></div>
+</div>
+
+<script>
+/* Αν κάτι αποτύχει, φαίνεται μήνυμα αντί για λευκή σελίδα. */
+window.addEventListener("error", function (e) {
+  var el = document.getElementById("err"); if (!el) return;
+  document.getElementById("login").hidden = false;
+  el.hidden = false; el.textContent = "Σφάλμα σελίδας: " + (e.message || "άγνωστο") + ". Στείλτε στιγμιότυπο οθόνης.";
+});
+</script>
+<script src="content.js"></script>
+<script src="store.js"></script>
+<script>
+(function () {
+  var Store = window.Store, D = null, dirty = false;
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* Μικρός βοηθός για δημιουργία στοιχείων */
+  function h(tag, attrs, kids) {
+    var el = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) {
+      if (k === "text") el.textContent = attrs[k];
+      else if (k.slice(0, 2) === "on") el.addEventListener(k.slice(2), attrs[k]);
+      else if (attrs[k] !== false && attrs[k] != null) el.setAttribute(k, attrs[k] === true ? "" : attrs[k]);
+    });
+    (kids || []).forEach(function (c) { if (c) el.appendChild(typeof c === "string" ? document.createTextNode(c) : c); });
+    return el;
+  }
+
+  function setStatus(text, kind) { var s = $("status"); s.textContent = text; s.className = "status" + (kind ? " " + kind : ""); }
+  function mark() { dirty = true; $("save").disabled = false; setStatus("Υπάρχουν αλλαγές που δεν αποθηκεύτηκαν"); }
+
+  /* ---------- Πεδία ---------- */
+  function field(label, obj, key, opts) {
+    opts = opts || {};
+    var el = opts.rows ? h("textarea", { rows: opts.rows }) : h("input", { type: "text" });
+    el.value = obj[key] == null ? "" : obj[key];
+    el.addEventListener("input", function () { obj[key] = el.value; mark(); });
+    return h("label", { class: "f" }, [h("span", { text: label }), el, opts.hint ? h("small", { text: opts.hint }) : null]);
+  }
+  /* Κείμενο με παραγράφους: στη βάση είναι λίστα, εδώ ένα πλαίσιο με κενή γραμμή ανάμεσα. */
+  function paragraphs(label, obj, key) {
+    var el = h("textarea", { rows: 8 });
+    el.value = (obj[key] || []).join("\n\n");
+    el.addEventListener("input", function () {
+      obj[key] = el.value.split(/\n\s*\n/).map(function (p) { return p.trim(); }).filter(Boolean); mark();
+    });
+    return h("label", { class: "f" }, [h("span", { text: label }), el, h("small", { text: "Αφήστε μια κενή γραμμή για νέα παράγραφο." })]);
+  }
+  function toggle(label, checked, onchange, warn) {
+    var input = h("input", { type: "checkbox", role: "switch" });
+    input.checked = checked;
+    input.addEventListener("change", function () { onchange(input.checked); mark(); });
+    return h("label", { class: "switch" + (warn ? " warn" : "") }, [input, h("b", { text: label })]);
+  }
+
+  /* ---------- Εικόνες ---------- */
+  function shrink(file) {
+    return new Promise(function (res, rej) {
+      if (!/^image\//.test(file.type)) return rej(new Error("Επιλέξτε αρχείο εικόνας (φωτογραφία)."));
+      var url = URL.createObjectURL(file), img = new Image();
+      img.onload = function () {
+        var s = Math.min(1, 1400 / Math.max(img.width, img.height));
+        var c = document.createElement("canvas");
+        c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url);
+        res(c.toDataURL("image/jpeg", 0.8));
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); rej(new Error("Η εικόνα δεν μπόρεσε να διαβαστεί. Δοκιμάστε άλλη.")); };
+      img.src = url;
+    });
+  }
+  function picture(obj, key, opts) {
+    opts = opts || {};
+    var thumb = h("div", { class: "thumb" });
+    var removeBtn = h("button", { class: "btn small danger", type: "button", text: "Αφαίρεση εικόνας", onclick: function () { obj[key] = null; draw(); mark(); } });
+    var input = h("input", { type: "file", accept: "image/*" });
+    var pickText = h("span");
+    function draw() {
+      thumb.innerHTML = "";
+      if (obj[key]) thumb.appendChild(h("img", { src: obj[key], alt: "" })); else thumb.textContent = "Χωρίς εικόνα";
+      pickText.textContent = obj[key] ? "Αλλαγή εικόνας" : "Επιλογή εικόνας";
+      removeBtn.hidden = !obj[key] || opts.required;
+    }
+    input.addEventListener("change", function () {
+      if (!input.files[0]) return;
+      setStatus("Ετοιμάζεται η εικόνα…");
+      shrink(input.files[0]).then(function (data) {
+        obj[key] = data; if (opts.onset) opts.onset(); draw(); mark();
+      }, function (e) { setStatus(e.message, "err"); });
+      input.value = "";
+    });
+    draw();
+    return h("div", { class: "pic" }, [thumb, h("div", { class: "tools" }, [h("label", { class: "btn small file" }, [input, pickText]), removeBtn])]);
+  }
+
+  /* ---------- Λίστα με προσθήκη, αφαίρεση και σειρά ---------- */
+  function list(title, arr, renderItem, blank, addLabel) {
+    var box = h("div", { class: "items" });
+    function draw() {
+      box.innerHTML = "";
+      arr.forEach(function (item, i) {
+        var tools = h("div", { class: "tools" }, [
+          i > 0 ? h("button", { class: "btn small", type: "button", text: "Πιο πάνω", onclick: function () { arr.splice(i - 1, 0, arr.splice(i, 1)[0]); draw(); mark(); } }) : null,
+          i < arr.length - 1 ? h("button", { class: "btn small", type: "button", text: "Πιο κάτω", onclick: function () { arr.splice(i + 1, 0, arr.splice(i, 1)[0]); draw(); mark(); } }) : null,
+          twoStep("Αφαίρεση", function () { arr.splice(i, 1); draw(); mark(); })
+        ]);
+        box.appendChild(h("div", { class: "item" }, renderItem(item, i).concat([tools])));
+      });
+    }
+    draw();
+    return h("div", { class: "group" }, [
+      h("h2", { text: title }), box,
+      h("button", { class: "btn small add", type: "button", text: addLabel || "Προσθήκη", onclick: function () { arr.push(blank()); draw(); mark(); } })
+    ]);
+  }
+  /* Κουμπί που ζητά δεύτερο πάτημα, για να μη σβήνεται κάτι κατά λάθος */
+  function twoStep(label, action) {
+    var armed = false, t;
+    var b = h("button", { class: "btn small danger", type: "button", text: label });
+    b.addEventListener("click", function () {
+      if (armed) { clearTimeout(t); action(); return; }
+      armed = true; b.textContent = "Σίγουρα; Πατήστε ξανά";
+      t = setTimeout(function () { armed = false; b.textContent = label; }, 4000);
+    });
+    return b;
+  }
+  function pairItem(a, b) {
+    return function (row) { return [h("div", { class: "row2" }, [field(a, row, 0), field(b, row, 1)])]; };
+  }
+  function photoItem(p) {
+    return [picture(p, "src"), field("Λεζάντα", p, "caption"), field("Φωτογράφος ή πηγή (προαιρετικό)", p, "credit")];
+  }
+
+  /* ---------- Ενότητες ---------- */
+  function section(title, kids, opts) {
+    opts = opts || {};
+    var state = h("span", { class: "state" });
+    var body = h("div", { class: "body" });
+    if (opts.tab) {
+      var tab = D.tabs.filter(function (t) { return t.id === opts.tab; })[0];
+      var paint = function () { var on = tab.visible !== false; state.textContent = on ? "Εμφανίζεται" : "Κρυμμένη"; state.className = "state" + (on ? "" : " off"); };
+      paint();
+      body.appendChild(toggle("Η ενότητα εμφανίζεται στη σελίδα", tab.visible !== false, function (v) { tab.visible = v; paint(); }));
+      body.appendChild(field("Όνομα ενότητας (όπως φαίνεται στο μενού)", tab, "label"));
+    }
+    kids.forEach(function (k) { body.appendChild(k); });
+    return h("details", opts.open ? { open: true } : {}, [h("summary", {}, [h("span", { text: title }), state]), body]);
+  }
+
+  function build() {
+    var S = $("sections");
+    S.innerHTML = "";
+    D.settings = D.settings || { closed: false, closedMessage: "" };
+    D.portrait = D.portrait || {};
+
+    var histBox = h("ul", { class: "hist" });
+    Store.history().catch(function () { return null; }).then(function (items) {
+      if (!items) { histBox.appendChild(h("li", { text: "Το ιστορικό δεν φορτώθηκε τώρα." })); return; }
+      if (!items.length) { histBox.appendChild(h("li", { text: "Δεν υπάρχουν ακόμη προηγούμενες αποθηκεύσεις." })); return; }
+      items.forEach(function (v) {
+        histBox.appendChild(h("li", {}, [
+          h("span", { text: new Date(v.at).toLocaleString("el-GR", { dateStyle: "medium", timeStyle: "short" }) }),
+          twoStep("Επαναφορά", function () {
+            Store.restore(v.id).then(function (data) { D = data; build(); mark(); setStatus("Φορτώθηκε η παλιά έκδοση. Πατήστε «Αποθήκευση» για να ισχύσει."); });
+          })
+        ]));
+      });
+    });
+
+    S.appendChild(section("Γενικές ρυθμίσεις", [
+      toggle("Η σελίδα είναι προσωρινά κλειστή", !!D.settings.closed, function (v) { D.settings.closed = v; }, true),
+      field("Μήνυμα που βλέπει ο επισκέπτης όταν είναι κλειστή", D.settings, "closedMessage", { rows: 2 }),
+      h("div", { class: "group" }, [h("h2", { text: "Προηγούμενες αποθηκεύσεις" }), histBox])
+    ], { open: true }));
+
+    S.appendChild(section("Όνομα και πορτρέτο", [
+      field("Όνομα", D, "firstName"), field("Επώνυμο", D, "lastName"),
+      field("Βαθμός", D, "rank"),
+      field("Σύντομη φράση κάτω από το όνομα", D, "line", { rows: 3 }),
+      h("div", { class: "group" }, [h("h2", { text: "Πορτρέτο" }), picture(D.portrait, "src", { required: true, onset: function () { D.portrait.placeholder = false; D.portrait.alt = "Πορτρέτο"; build(); } })]),
+      toggle("Η φωτογραφία είναι προσωρινή (δείχνει ένδειξη «όχι ο ίδιος»)", !!D.portrait.placeholder, function (v) { D.portrait.placeholder = v; })
+    ]));
+
+    S.appendChild(section("Ιστορία", [
+      paragraphs("Κείμενο", D, "story"),
+      field("Τελευταία φράση (ξεχωριστή)", D, "together", { rows: 2 }),
+      list("Στοιχεία", D.facts, pairItem("Τίτλος", "Τιμή"), function () { return ["", ""]; }, "Προσθήκη στοιχείου"),
+      list("Χρονολόγιο", D.timeline, function (t) {
+        return [h("div", { class: "row2" }, [field("Έτος", t, "year"), field("Τίτλος", t, "title")]), field("Ημερομηνία", t, "date"), field("Περιγραφή", t, "text", { rows: 2 })];
+      }, function () { return { year: "", date: "", title: "", text: "" }; }, "Προσθήκη γεγονότος")
+    ], { tab: "istoria" }));
+
+    S.appendChild(section("Πτυχίο", [
+      h("div", { class: "group" }, [h("h2", { text: "Εικόνα του πτυχίου" }), picture(D.diploma, "image")]),
+      field("Κείμενο κάτω από το πτυχίο", D.diploma, "text", { rows: 3 })
+    ], { tab: "ptychio" }));
+
+    S.appendChild(section("Φωτογραφίες", [
+      list("Φωτογραφίες", D.photos, photoItem, function () { return { src: null, caption: "", credit: "" }; }, "Προσθήκη φωτογραφίας")
+    ], { tab: "fotografies" }));
+
+    S.appendChild(section("Μνημείο", [
+      paragraphs("Κείμενο", D.monument, "text"),
+      list("Συντελεστές", D.monument.credits, pairItem("Ρόλος", "Όνομα"), function () { return ["", ""]; }, "Προσθήκη συντελεστή"),
+      list("Φωτογραφίες", D.monument.photos, photoItem, function () { return { src: null, caption: "", credit: "" }; }, "Προσθήκη φωτογραφίας")
+    ], { tab: "mnimeio" }));
+
+    if (Store.mode === "demo") {
+      S.appendChild(h("p", { class: "intro" }, [twoStep("Επαναφορά του αρχικού δοκιμαστικού περιεχομένου", function () {
+        Store.reset().then(function (data) { D = data; dirty = false; $("save").disabled = true; build(); setStatus("Επανήλθε το αρχικό περιεχόμενο", "ok"); });
+      })]));
+    }
+  }
+
+  /* ---------- Αποθήκευση ---------- */
+  $("save").addEventListener("click", function () {
+    D.name = ((D.firstName || "") + " " + (D.lastName || "")).trim();
+    $("save").disabled = true; setStatus("Αποθήκευση…");
+    Store.save(D).then(function () {
+      dirty = false;
+      setStatus("Αποθηκεύτηκε " + new Date().toLocaleTimeString("el-GR", { hour: "2-digit", minute: "2-digit" }), "ok");
+      build();
+    }, function (e) { $("save").disabled = false; setStatus(e.message, "err"); });
+  });
+  window.addEventListener("beforeunload", function (e) { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
+
+  /* ---------- Είσοδος ---------- */
+  function enter(user) {
+    $("login").hidden = true; $("admin").hidden = false;
+    $("who").textContent = user; $("demo").hidden = Store.mode !== "demo";
+    /* Η διαχείριση φορτώνει ΠΑΝΤΑ από τον διακομιστή (strict): αν αποτύχει, δεν δείχνει τίποτα για επεξεργασία,
+       ώστε να μη σωθεί κατά λάθος παλιό περιεχόμενο πάνω στο σωστό. */
+    setStatus("Φόρτωση…");
+    Store.load({ strict: true }).then(function (data) {
+      D = data;
+      try { build(); setStatus("Δεν υπάρχουν αλλαγές"); }
+      catch (e) {
+        Store.reset().then(function (d) { D = d; build(); setStatus("Το αποθηκευμένο περιεχόμενο δεν διαβάστηκε. Εμφανίζεται το αρχικό· μην πατήσετε «Αποθήκευση» αν δεν θέλετε να το αντικαταστήσει.", "err"); });
+      }
+    }, function (e) {
+      $("sections").innerHTML = "";
+      $("sections").appendChild(h("p", { class: "intro", text: "Το περιεχόμενο δεν φορτώθηκε από τον διακομιστή (" + e.message + "). Ελέγξτε το internet και ανοίξτε ξανά τη σελίδα." }));
+      setStatus("Δεν φορτώθηκε", "err");
+    });
+  }
+  var needEmail = false;
+  function finish(email) {
+    $("login-msg").textContent = "Ολοκλήρωση εισόδου…";
+    Store.finishSignIn(email).then(function (user) { needEmail = false; enter(user); }, function (e) {
+      $("login").hidden = false;
+      if (e.code === "NEED_EMAIL") {
+        needEmail = true;
+        $("login-text").textContent = "Ανοίξατε τον σύνδεσμο σε άλλη συσκευή. Γράψτε το email στο οποίο ήρθε, για επιβεβαίωση.";
+        document.querySelector("#login-form button").textContent = "Είσοδος";
+        $("login-msg").textContent = "";
+      } else {
+        needEmail = false;
+        $("login-msg").textContent = e.message;
+      }
+    });
+  }
+  $("login-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var email = $("login-email").value.trim();
+    if (needEmail) { finish(email); return; }
+    var btn = document.querySelector("#login-form button");
+    btn.disabled = true;
+    $("login-msg").textContent = "Αποστολή…";
+    Store.signIn(email).then(function (r) {
+      if (r && r.entered) { enter(email); return; }
+      $("login-msg").textContent = "Αν το email έχει πρόσβαση, σε λίγο θα λάβετε μήνυμα με σύνδεσμο εισόδου (κοιτάξτε και στα Ανεπιθύμητα). Πατήστε τον σύνδεσμο και θα μπείτε.";
+      setTimeout(function () { btn.disabled = false; }, 60000);
+    }, function (e) { btn.disabled = false; $("login-msg").textContent = e.message || "Κάτι δεν πήγε καλά. Δοκιμάστε ξανά σε λίγο."; });
+  });
+  $("logout").addEventListener("click", function () { Store.signOut().then(function () { location.reload(); }); });
+
+  if (Store.mode === "demo") document.querySelector("#login-form button").textContent = "Είσοδος";
+  if (Store.mode === "demo") $("login-text").textContent = "Δοκιμαστική λειτουργία: γράψτε οποιοδήποτε email για να δείτε τη διαχείριση. Στην κανονική λειτουργία θα έρχεται σύνδεσμος εισόδου στο email σας.";
+  /* Μέσα στη σελίδα σύγκρισης η προβολή γίνεται από τα κουμπιά Α, Β, Γ στην κορυφή. */
+  if (window.self !== window.top) $("view").hidden = true;
+  if (Store.hasSignInLink && Store.hasSignInLink()) { finish(); return; }
+  var user = Store.currentUser();
+  if (user) enter(user); else $("login").hidden = false;
+})();
+</script>
+</body>
+</html>

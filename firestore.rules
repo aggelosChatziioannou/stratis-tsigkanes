@@ -1,0 +1,17 @@
+rules_version = '2';
+// ΚΑΝΟΝΕΣ ΑΣΦΑΛΕΙΑΣ. Εδώ αποφασίζεται ποιος μπορεί να αλλάξει τη σελίδα. Δεν παρακάμπτονται από τον browser.
+// Οι διαχειριστές είναι στο έγγραφο config/admins της βάσης (πεδίο "emails", λίστα με πεζά γράμματα),
+// ώστε να μη φαίνονται στον δημόσιο κώδικα. Το έγγραφο αλλάζει μόνο από την κονσόλα του Firebase.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email in get(/databases/$(database)/documents/config/admins).data.emails;
+    }
+    match /site/{doc}    { allow read: if true;  allow write: if isAdmin(); }
+    match /photos/{doc}  { allow read: if true;  allow write: if isAdmin(); }
+    match /history/{doc} { allow read, write: if isAdmin(); }
+    match /config/{doc}  { allow read, write: if false; }
+  }
+}
